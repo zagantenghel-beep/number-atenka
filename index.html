@@ -19,27 +19,27 @@
   }
   body.has-otp { --orb-4: var(--signal); }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { background: var(--abyss); }
+  /* Background hanya di html. Kalau body juga diberi warna solid, body menutupi lingkaran warna di .bg. */
+  html { background: var(--abyss); }
   body {
     margin: 0; min-height: 100vh; color: var(--ink);
     font-family: "Sora", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
-    padding-bottom: 132px;
+    padding-bottom: 200px;
   }
   button, input { font-family: inherit; }
   button:focus-visible, input:focus-visible { outline: 2px solid var(--lagoon); outline-offset: 3px; }
 
   .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
     background: linear-gradient(180deg, #0f0b2e 0%, var(--abyss) 60%, #07061a 100%); }
-  .orb { position: absolute; border-radius: 50%; filter: blur(48px); opacity: .7; will-change: transform;
+  .orb { position: absolute; border-radius: 50%; opacity: .9; will-change: transform;
     animation: drift 22s ease-in-out infinite alternate; }
-  .o1 { width: 360px; height: 360px; left: -120px; top: -90px; background: var(--violet); opacity: .95; }
-  .o2 { width: 340px; height: 340px; right: -140px; top: 90px; background: var(--lagoon); opacity: .8; animation-duration: 26s; }
-  .o3 { width: 320px; height: 320px; left: 10%; bottom: -150px; background: var(--rose); opacity: .85; animation-duration: 24s; }
-  .o4 { width: 220px; height: 220px; right: 4%; bottom: 18%; background: var(--orb-4); opacity: .7;
-    animation-duration: 30s; transition: background-color .8s ease; }
+  .o1 { width: 360px; height: 360px; left: -120px; top: -90px; background: radial-gradient(closest-side, var(--violet) 30%, transparent 100%); opacity: .95; }
+  .o2 { width: 340px; height: 340px; right: -140px; top: 90px; background: radial-gradient(closest-side, var(--lagoon) 30%, transparent 100%); opacity: .8; animation-duration: 26s; }
+  .o3 { width: 320px; height: 320px; left: 10%; bottom: -150px; background: radial-gradient(closest-side, var(--rose) 30%, transparent 100%); opacity: .85; animation-duration: 24s; }
+  .o4 { width: 220px; height: 220px; right: 4%; bottom: 18%; background: radial-gradient(closest-side, var(--orb-4) 30%, transparent 100%); opacity: .7;
+    animation-duration: 30s; }
   @keyframes drift { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(26px,-34px,0) scale(1.1); } }
-  @keyframes flow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
 
   .wrap { padding: 0 16px; }
   .top { display: flex; align-items: center; gap: 12px; padding: 18px 16px 6px; }
@@ -60,7 +60,6 @@
   .card { position: relative; isolation: isolate; overflow: hidden; margin-bottom: 12px; padding: 16px; border-radius: 26px;
     background: linear-gradient(150deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.06) 50%, rgba(255,255,255,.1) 100%);
     border: 1px solid var(--edge);
-    backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
     box-shadow: 0 18px 40px rgba(6,4,28,.42), inset 0 1px 0 rgba(255,255,255,.36), inset 0 -1px 0 rgba(255,255,255,.05); }
   .card::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
     background: linear-gradient(118deg, rgba(255,255,255,.2) 0%, rgba(255,255,255,0) 34%); }
@@ -77,15 +76,14 @@
   .status.otp { font-size: 15px; font-weight: 700; color: var(--signal); }
   .otpcode { margin-top: 6px; font-size: 30px; font-weight: 800; letter-spacing: 4px;
     background: linear-gradient(92deg, #b6ffe0, var(--signal) 45%, var(--lagoon));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 0 16px rgba(61,220,151,.45)); }
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
 
   .actions { display: flex; gap: 10px; margin-top: 14px; }
   .pill { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 10px; border-radius: 16px;
     border: 1px solid rgba(255,255,255,.28); color: #fff; font-weight: 700; font-size: 14px;
     background: linear-gradient(145deg, rgba(255,255,255,.26), rgba(255,255,255,.07));
     box-shadow: inset 0 1px 0 rgba(255,255,255,.42), 0 8px 18px rgba(6,4,28,.28);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: transform .12s ease; }
+    transition: transform .12s ease; }
   .pill.red { background: linear-gradient(145deg, #ff8d9b 0%, var(--ember) 100%); border-color: rgba(255,255,255,.4);
     box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 10px 26px rgba(255,93,115,.42); }
   .pill.armed { color: #1b1230; background: linear-gradient(145deg, #ffe08a, var(--sunrise) 60%, #ff9f5a);
@@ -103,28 +101,25 @@
     border: 1px solid var(--edge); color: #fff; font-weight: 700; font-size: 13px; text-align: center;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
     background: linear-gradient(150deg, rgba(255,255,255,.22), rgba(255,255,255,.05));
-    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
     box-shadow: inset 0 1px 0 rgba(255,255,255,.34), 0 10px 24px rgba(6,4,28,.3); transition: transform .12s ease; }
-  .tile::before { content: ""; position: absolute; z-index: -1; top: -30px; right: -26px; width: 76px; height: 76px; border-radius: 50%;
-    background: var(--c); filter: blur(22px); opacity: .75; pointer-events: none; }
+  .tile::before { content: ""; position: absolute; z-index: -1; top: -34px; right: -34px; width: 110px; height: 110px; border-radius: 50%;
+    background: radial-gradient(closest-side, var(--c) 10%, transparent 100%); opacity: .8; pointer-events: none; }
   .grid3 .tile:nth-child(1) { --c: var(--lagoon); }
   .grid3 .tile:nth-child(2) { --c: var(--rose); }
   .grid3 .tile:nth-child(3) { --c: var(--sunrise); }
 
   .cta { width: 100%; margin-top: 12px; padding: 15px; border: 0; border-radius: 18px; color: #120c2c;
     font-weight: 800; font-size: 15px; letter-spacing: -.01em;
-    background: linear-gradient(110deg, var(--lagoon), #b89bff, var(--rose), var(--lagoon)); background-size: 250% 100%;
-    animation: flow 9s ease infinite;
+    background: linear-gradient(110deg, var(--lagoon), #b89bff 50%, var(--rose));
     box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 14px 32px rgba(124,92,255,.42); transition: transform .12s ease; }
 
   .empty { text-align: center; padding: 30px 18px; }
-  .empty .hg { font-size: 46px; margin-bottom: 10px; filter: drop-shadow(0 0 18px rgba(79,227,255,.55)); }
+  .empty .hg { font-size: 46px; margin-bottom: 10px; }
   .empty b { display: block; margin-bottom: 6px; font-size: 17px; font-weight: 800; }
   .empty p { margin: 0 0 6px; color: var(--ink-2); font-size: 13.5px; line-height: 1.55; }
   .empty .cta { margin-top: 16px; }
 
-  .seg { display: flex; padding: 5px; margin: 6px 0 14px; border-radius: 20px; background: rgba(255,255,255,.1); border: 1px solid var(--edge);
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .seg { display: flex; padding: 5px; margin: 6px 0 14px; border-radius: 20px; background: rgba(255,255,255,.1); border: 1px solid var(--edge); }
   .seg button { flex: 1; padding: 11px; border: 0; border-radius: 15px; background: none; color: var(--ink-2); font-weight: 700; font-size: 14px; }
   .seg button.on { color: #fff; background: linear-gradient(135deg, var(--violet), var(--rose));
     box-shadow: 0 8px 22px rgba(124,92,255,.45), inset 0 1px 0 rgba(255,255,255,.4); }
@@ -132,14 +127,14 @@
   .chips { display: flex; gap: 10px; overflow-x: auto; padding: 4px 16px 8px; margin: 0 -16px 10px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
   .chip { flex: none; padding: 10px 16px; border: 1px solid var(--edge); border-radius: 999px; color: #fff; font-weight: 700; font-size: 14px;
-    background: rgba(255,255,255,.12); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    background: rgba(255,255,255,.12);
     box-shadow: inset 0 1px 0 rgba(255,255,255,.3); transition: transform .12s ease; }
   .chip.on { border-color: rgba(255,255,255,.4); background: linear-gradient(135deg, var(--violet), var(--rose));
     box-shadow: 0 8px 20px rgba(124,92,255,.4), inset 0 1px 0 rgba(255,255,255,.45); }
 
   .search { width: 100%; margin-bottom: 12px; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--edge); outline: none;
     background: rgba(255,255,255,.12); color: #fff; font-size: 15px;
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
   .search:focus { border-color: rgba(79,227,255,.75); box-shadow: 0 0 0 4px rgba(79,227,255,.18), inset 0 1px 0 rgba(255,255,255,.25); }
   .search::placeholder { color: var(--ink-3); }
 
@@ -147,7 +142,6 @@
   .country { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 16px 12px 12px; border-radius: 22px;
     border: 1px solid var(--edge); color: #fff; font-size: 15px; text-align: left;
     background: linear-gradient(150deg, rgba(255,255,255,.2), rgba(255,255,255,.05));
-    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
     box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 8px 20px rgba(6,4,28,.25); transition: transform .12s ease; }
   .country .fl { flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 22px;
     border-radius: 15px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); }
@@ -165,39 +159,61 @@
   .linkbtn { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 6px 12px; border-radius: 999px;
     border: 1px solid rgba(79,227,255,.5); background: rgba(79,227,255,.14); color: #d6f8ff; font-size: 12px; font-weight: 700; }
   .wa-code { margin: 14px 0 10px; font-size: 32px; font-weight: 800; letter-spacing: 6px; text-align: center;
-    background: linear-gradient(90deg, var(--lagoon), #ffb3d6); -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 0 14px rgba(79,227,255,.35)); }
+    background: linear-gradient(90deg, var(--lagoon), #ffb3d6); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
   nav.bottom { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 5;
     display: flex; justify-content: space-around; align-items: center; padding: 8px 10px; border-radius: 32px;
-    background: linear-gradient(150deg, rgba(255,255,255,.24), rgba(255,255,255,.06));
+    background: linear-gradient(150deg, rgba(74,58,150,.94), rgba(20,14,58,.96));
     border: 1px solid rgba(255,255,255,.26);
-    backdrop-filter: blur(26px) saturate(190%); -webkit-backdrop-filter: blur(26px) saturate(190%);
     box-shadow: 0 22px 44px rgba(6,4,28,.6), inset 0 1px 0 rgba(255,255,255,.4); }
   nav.bottom button { flex: 1; padding: 6px 0; border: 0; background: none; color: var(--ink-3);
     display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; }
   nav.bottom button .ic { font-size: 20px; line-height: 1; transition: transform .2s ease, filter .2s ease; }
   nav.bottom button.on { color: #fff; }
-  nav.bottom button.on .ic { transform: translateY(-2px); filter: drop-shadow(0 0 10px rgba(79,227,255,.9)); }
+  nav.bottom button.on .ic { transform: translateY(-2px); }
   nav.bottom .plus { flex: 0 0 auto; width: 62px; height: 62px; margin: -22px 6px 0; padding: 0; border: 0; border-radius: 50%;
     display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 300; line-height: 1; color: #120c2c;
     background: linear-gradient(145deg, var(--lagoon) 0%, #b89bff 55%, var(--rose) 100%);
     box-shadow: 0 14px 30px rgba(124,92,255,.6), inset 0 1px 0 rgba(255,255,255,.6); }
 
+  /* Pemutar musik: bilah kecil di atas navigasi bawah. Tanpa backdrop-filter agar tetap halus. */
+  .music { position: fixed; left: 12px; right: 12px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 4;
+    display: block; padding: 8px 10px 8px 12px; border-radius: 22px;
+    background: linear-gradient(120deg, rgba(124,92,255,.62), rgba(79,227,255,.3) 55%, rgba(255,95,168,.42));
+    border: 1px solid rgba(255,255,255,.3);
+    box-shadow: 0 16px 34px rgba(6,4,28,.55), inset 0 1px 0 rgba(255,255,255,.4); }
+  .mu-row { display: flex; align-items: center; gap: 8px; }
+  .mu-embed { margin-top: 8px; }
+  .mu-embed iframe { display: block; width: 100%; height: 80px; border: 0; border-radius: 14px; }
+  .mu-btn[hidden] { display: none; }
+  .mu-note { font-size: 22px; line-height: 1; flex: 0 0 auto; }
+  .mu-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .mu-info b { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mu-info span { font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mu-btn { flex: 0 0 auto; width: 38px; height: 38px; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.3);
+    background: rgba(255,255,255,.16); color: #fff; font-size: 15px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+  .mu-btn:disabled { opacity: .4; }
+  .mu-play { width: 46px; height: 46px; border: 0; color: #120c2c;
+    background: linear-gradient(145deg, var(--lagoon) 0%, #b89bff 55%, var(--rose) 100%);
+    box-shadow: 0 8px 18px rgba(124,92,255,.5), inset 0 1px 0 rgba(255,255,255,.6); }
+
   .toast { position: fixed; left: 50%; bottom: 120px; z-index: 6; transform: translateX(-50%); max-width: 88%; padding: 12px 18px;
-    border-radius: 18px; border: 1px solid rgba(255,255,255,.26); background: rgba(18,12,44,.72); color: #fff;
+    border-radius: 18px; border: 1px solid rgba(255,255,255,.26); background: rgba(18,12,44,.94); color: #fff;
     font-size: 14px; font-weight: 600; text-align: center; opacity: 0; pointer-events: none; transition: opacity .2s ease;
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 16px 36px rgba(6,4,28,.55); }
+    box-shadow: 0 16px 36px rgba(6,4,28,.55); }
   .toast.show { opacity: 1; }
 
   details.diag { margin: 22px 16px 0; color: var(--ink-3); font-size: 12px; }
   #diag { margin-top: 6px; font-size: 11px; white-space: pre-wrap; }
 
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .card, .tile, .country, .pill, .chip, .search, .seg, nav.bottom, .toast { background: rgba(28,20,64,.92); }
-  }
+  .hours { display: flex; align-items: flex-end; gap: 3px; height: 64px; margin-top: 10px; }
+  .hours i { flex: 1; min-height: 2px; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, var(--lagoon), var(--violet)); opacity: .85; }
+  .hours i.now { opacity: 1; box-shadow: 0 0 10px rgba(79,227,255,.7); }
+  .hours-lbl { display: flex; justify-content: space-between; margin-top: 4px; color: var(--ink-3); font-size: 11px; }
+  .arow { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; font-size: 14px; }
+  .arow span:last-child { color: var(--ink-2); font-variant-numeric: tabular-nums; }
   @media (prefers-reduced-motion: reduce) {
-    .orb, .cta { animation: none; }
+    .orb { animation: none; }
     .o4 { transition: none; }
     .tile, .pill, .country, .cta, .chip, .icon-btn { transition: none; }
   }
@@ -218,6 +234,16 @@
   <button id="t-help"><span class="ic">❓</span>Bantuan</button>
   <button id="t-prof"><span class="ic">👤</span>Profil</button>
 </nav>
+<section id="music" class="music" aria-label="Pemutar musik">
+  <div class="mu-row">
+    <div class="mu-note" aria-hidden="true">🎵</div>
+    <div class="mu-info"><b id="mu-title">Belum ada lagu</b><span id="mu-sub">Pemilik belum menambahkan lagu</span></div>
+    <button id="mu-prev" class="mu-btn" aria-label="Lagu sebelumnya">⏮</button>
+    <button id="mu-play" class="mu-btn mu-play" aria-label="Putar" disabled>▶</button>
+    <button id="mu-next" class="mu-btn" aria-label="Lagu berikutnya">⏭</button>
+  </div>
+  <div id="mu-embed" class="mu-embed" hidden></div>
+</section>
 <div id="toast" class="toast"></div>
 <script>
 // Alamat server API. Biarkan kosong kalau halaman ini dijalankan dari server bot.
@@ -238,6 +264,7 @@ function readInitData() {
 const initData = readInitData();
 const ICON_COPY = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
 let data = null;
+let lastDataJson = "";   // untuk melewati render ulang kalau data dari server sama
 let tab = "home";
 let otpSeg = "kode";
 let catalog = null;
@@ -403,8 +430,11 @@ async function load() {
       return;
     }
     if (!r.ok) throw new Error("status " + r.status);
-    data = await r.json();
-    render();
+    const fresh = await r.json();
+    const json = JSON.stringify(fresh);
+    const changed = json !== lastDataJson;
+    data = fresh;
+    if (changed) { lastDataJson = json; render(); }
   } catch (e) {
     if (data) toast("Koneksi putus, mencoba lagi…");
     else { setSub("Offline"); view.replaceChildren(offlineCard(load)); }
@@ -555,6 +585,72 @@ function renderHelp() {
   return wrap;
 }
 
+let adminData = null, adminBusy = false;
+async function loadAdmin() {
+  if (adminBusy) return;
+  adminBusy = true;
+  try {
+    const r = await fetch(API + "/api/admin", { headers: { "X-Init-Data": initData } });
+    const j = await r.json();
+    adminData = j && j.ok ? j.stats : { error: (j && j.error) || "Gagal memuat." };
+  } catch (e) {
+    adminData = { error: "Koneksi putus. Coba lagi." };
+  }
+  adminBusy = false;
+  if (tab === "prof") render();
+}
+function adminList(title, rows, unit) {
+  const c = el("div", "card");
+  c.appendChild(el("b", "", title));
+  if (!rows.length) { c.appendChild(el("div", "hint", "Belum ada data hari ini.")); return c; }
+  for (const r of rows) {
+    const row = el("div", "arow");
+    row.appendChild(el("span", "", r.name));
+    row.appendChild(el("span", "", r.n + " " + unit));
+    c.appendChild(row);
+  }
+  return c;
+}
+function renderAdmin() {
+  const wrap = document.createDocumentFragment();
+  wrap.appendChild(secHead("📊 Dashboard admin", "Muat ulang", () => { adminData = null; loadAdmin(); render(); }));
+  if (!adminData) {
+    wrap.appendChild(el("div", "card hint", "Memuat statistik…"));
+    loadAdmin();
+    return wrap;
+  }
+  if (adminData.error) { wrap.appendChild(el("div", "card hint", adminData.error)); return wrap; }
+  const a = adminData;
+  const g1 = el("div", "grid2"); g1.style.marginTop = "0";
+  g1.appendChild(statTile(a.otp_today, "OTP hari ini"));
+  g1.appendChild(statTile(a.success_rate, "Sesi dapat OTP"));
+  g1.appendChild(statTile(a.users_total, "Pengguna"));
+  g1.appendChild(statTile(a.users_new_today, "Baru hari ini"));
+  wrap.appendChild(g1);
+  const c = el("div", "card"); c.style.marginTop = "10px";
+  c.appendChild(el("b", "", "OTP per jam (hari ini)"));
+  const bars = el("div", "hours");
+  const max = Math.max(1, ...a.hours);
+  a.hours.forEach((v, h) => { const i = el("i"); i.style.height = Math.max(3, Math.round(v * 100 / max)) + "%"; i.title = h + ":00 = " + v; if (h === a.hour_now) i.className = "now"; bars.appendChild(i); });
+  c.appendChild(bars);
+  const lbl = el("div", "hours-lbl"); ["00", "06", "12", "18", "23"].forEach(t => lbl.appendChild(el("span", "", t))); c.appendChild(lbl);
+  wrap.appendChild(c);
+  const rows = [["Pengguna aktif 24 jam", a.users_active_24h], ["Pengguna aktif 7 hari", a.users_active_7d], ["Terblokir", a.users_blocked],
+                ["OTP 24 jam", a.otp_24h], ["OTP 7 hari", a.otp_7d], ["Sesi aktif sekarang", a.sessions_active],
+                ["Nomor menunggu OTP", a.waiting], ["Nomor bermasalah (24 jam)", a.bad_24h]];
+  const c2 = el("div", "card"); c2.style.marginTop = "10px";
+  for (const [k, v] of rows) { const r = el("div", "arow"); r.appendChild(el("span", "", k)); r.appendChild(el("span", "", String(v))); c2.appendChild(r); }
+  wrap.appendChild(c2);
+  const l1 = adminList("Negara teratas hari ini", a.top_countries, "OTP"); l1.style.marginTop = "10px"; wrap.appendChild(l1);
+  const l2 = adminList("Layanan teratas hari ini", a.top_services, "OTP"); wrap.appendChild(l2);
+  if (a.stock && a.stock.length) {
+    const c3 = el("div", "card");
+    c3.appendChild(el("b", "", "Stok"));
+    for (const t of a.stock) c3.appendChild(el("div", "hint", t.replace(/<[^>]+>/g, "")));
+    wrap.appendChild(c3);
+  }
+  return wrap;
+}
 function renderProfile() {
   const wrap = document.createDocumentFragment();
   const u = data.user;
@@ -577,6 +673,7 @@ function renderProfile() {
   b.onclick = () => copy(r.link);
   c2.appendChild(b);
   wrap.appendChild(c2);
+  if (data.admin) wrap.appendChild(renderAdmin());
   return wrap;
 }
 
@@ -722,6 +819,85 @@ document.getElementById("t-otp").onclick = () => goTab("otp");
 document.getElementById("t-take").onclick = () => goTab("take");
 document.getElementById("t-help").onclick = () => goTab("help");
 document.getElementById("t-prof").onclick = () => goTab("prof");
+
+// ===== Pemutar musik =====
+// Dua jenis lagu:
+// 1. File milik Anda sendiri atau berlisensi bebas: { title, artist, src } dengan link langsung ke file .mp3 atau .m4a.
+// 2. Lagu Spotify: { title, artist, spotify } dengan ID track dari link Spotify (kode setelah /track/ dan sebelum tanda ?).
+//    Lagu Spotify diputar lewat pemutar resmi Spotify. Yang belum login Spotify hanya mendengar cuplikan 30 detik.
+const MUSIC_TRACKS = [
+  { title: "Lagu Spotify 1", artist: "Spotify", spotify: "1DUXeWnjvSjB2gf0ycWsIa" },
+  { title: "Lagu Spotify 2", artist: "Spotify", spotify: "1zu5ZpnrSArdoaT6Qq3yo9" },
+];
+
+const music = { idx: 0, audio: new Audio(), loaded: -1 };
+music.audio.preload = "none";
+
+function musicEmbed(t) {
+  const box = document.getElementById("mu-embed");
+  const id = t && t.spotify ? t.spotify : "";
+  if (box.dataset.id === id) return;
+  box.replaceChildren();
+  delete box.dataset.id;
+  if (!id) { box.hidden = true; return; }
+  const f = document.createElement("iframe");
+  f.src = "https://open.spotify.com/embed/track/" + id + "?utm_source=generator&theme=0";
+  f.title = "Pemutar Spotify: " + t.title;
+  f.allow = "clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+  box.appendChild(f);
+  box.dataset.id = id;
+  box.hidden = false;
+}
+
+function musicUi() {
+  const t = MUSIC_TRACKS[music.idx];
+  const sp = !!(t && t.spotify);
+  if (sp && !music.audio.paused) music.audio.pause();
+  musicEmbed(t);
+  const playing = !music.audio.paused;
+  document.getElementById("mu-title").textContent = t ? t.title : "Belum ada lagu";
+  document.getElementById("mu-sub").textContent = t ? (t.artist || "") : "Pemilik belum menambahkan lagu";
+  const btn = document.getElementById("mu-play");
+  btn.hidden = sp;
+  btn.textContent = playing ? "⏸" : "▶";
+  btn.setAttribute("aria-label", playing ? "Jeda" : "Putar");
+  btn.disabled = !t;
+  const many = MUSIC_TRACKS.length > 1;
+  document.getElementById("mu-prev").disabled = !many;
+  document.getElementById("mu-next").disabled = !many;
+  document.body.style.paddingBottom = sp ? "290px" : "200px";
+}
+
+function musicPlay() {
+  const t = MUSIC_TRACKS[music.idx];
+  if (!t || t.spotify) return;
+  if (music.loaded !== music.idx) { music.audio.src = t.src; music.loaded = music.idx; }
+  const p = music.audio.play();
+  if (p && p.catch) p.catch(() => toast("Lagu tidak bisa diputar. Coba lagi."));
+}
+
+function musicToggle() {
+  if (music.audio.paused) musicPlay(); else music.audio.pause();
+}
+
+function musicStep(d) {
+  if (!MUSIC_TRACKS.length) return;
+  const was = !music.audio.paused;
+  music.audio.pause();
+  music.idx = (music.idx + d + MUSIC_TRACKS.length) % MUSIC_TRACKS.length;
+  music.loaded = -1;
+  if (was) musicPlay();
+  musicUi();
+}
+
+music.audio.onplay = musicUi;
+music.audio.onpause = musicUi;
+music.audio.onended = () => musicStep(1);
+music.audio.onerror = () => { if (music.loaded === music.idx) toast("Lagu tidak bisa dimuat."); musicUi(); };
+document.getElementById("mu-play").onclick = musicToggle;
+document.getElementById("mu-prev").onclick = () => musicStep(-1);
+document.getElementById("mu-next").onclick = () => musicStep(1);
+musicUi();
 
 load();
 setInterval(() => { if (!document.hidden && tab !== "take") load(); }, 20000);
